@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318" width="960" height="318" role="img" aria-labelledby="title">
+<title id="title">Four paths of lengths 4, 3, 3, 1 and defect-two gaps for three larger graphs</title>
+<rect width="960" height="318" rx="14" fill="#f6f6ef"/>
+<text x="30" y="39" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#193549">Four paths, two terminals</text>
+<text x="30" y="67" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#193549">Path lengths (4, 3, 3, 1)</text>
+<polyline fill="none" stroke="#007468" stroke-width="3" points="48,185 100,107 183,96 266,107 318,185"/>
+<polyline fill="none" stroke="#007468" stroke-width="3" points="48,185 134,148 232,148 318,185"/>
+<polyline fill="none" stroke="#007468" stroke-width="3" points="48,185 134,262 232,262 318,185"/>
+<polyline fill="none" stroke="#007468" stroke-width="3" points="48,185 318,185"/>
+<circle cx="48" cy="185" r="8" fill="#193549"/>
+<circle cx="100" cy="107" r="5" fill="#193549"/>
+<circle cx="134" cy="148" r="5" fill="#193549"/>
+<circle cx="134" cy="262" r="5" fill="#193549"/>
+<circle cx="183" cy="96" r="5" fill="#193549"/>
+<circle cx="232" cy="148" r="5" fill="#193549"/>
+<circle cx="232" cy="262" r="5" fill="#193549"/>
+<circle cx="266" cy="107" r="5" fill="#193549"/>
+<circle cx="318" cy="185" r="8" fill="#193549"/>
+<path d="M367 26V292 M775 84V266" stroke="#a7b3af"/>
+<text x="394" y="39" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#193549">When does log-concavity fail?</text>
+<text x="394" y="67" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#193549">Signed gap at defect 2, in billions</text>
+<text x="394" y="116" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#193549">(25, 25, 25, 1)</text>
+<rect x="775" y="100" width="78.827085" height="20" fill="#007468"/>
+<text x="866" y="116" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#007468">+6.57</text>
+<text x="394" y="178" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#193549">(26, 26, 26, 1)</text>
+<rect x="600.4462882" y="162" width="174.5537118" height="20" fill="#ad4629"/>
+<text x="866" y="178" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ad4629">-14.55</text>
+<text x="394" y="240" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#193549">(25, 26, 26, 1)</text>
+<rect x="708.7810225000001" y="224" width="66.2189775" height="20" fill="#ad4629"/>
+<text x="866" y="240" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ad4629">-5.52</text>
+<text x="394" y="292" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#193549">Negative values mark a failed inequality.</text>
+</svg>
