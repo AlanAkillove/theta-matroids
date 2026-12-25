@@ -39,7 +39,7 @@ assert m.log_concavity_difference(2) == -5518248125
 |---|---|---|
 | [I · Three equal long paths](https://github.com/AlanAkillove/theta-nnn-one-lean) | For positive $n$, failure occurs exactly at $d=2$ and $n\ge26$. | Lean 4 project with finite `native_decide` checks |
 | [II · Three arbitrary paths](https://github.com/AlanAkillove/theta-abc-one) | With one path of length one, a degree-nine polynomial determines the exceptional sign. | Research manuscript and algebraic checks |
-| [III · Four arbitrary paths](https://github.com/AlanAkillove/theta-u34) | Can all failures still be confined to defect two? | Working draft. A Lean intermediate statement has a counterexample. |
+| [III · Four arbitrary paths](https://github.com/AlanAkillove/theta-u34) | The draft confines failures to corank two. | [Research draft 1.0 (PDF)](https://github.com/AlanAkillove/theta-u34/blob/main/paper/Central.pdf) and partial Lean proof |
 
 [Definitions, derivation, proof dependencies and limitations](MATHEMATICS.md) explain the direction of the sequence. The tests independently enumerate graph flats for the 15 sorted tuples with lengths up to three and check the proposed restriction on failures for 330 sorted tuples with lengths up to eight. Finite tests cannot establish the general statement.
 
@@ -47,7 +47,7 @@ assert m.log_concavity_difference(2) == -5518248125
 
 ## Research questions
 
-Which four-tuples have negative gap at defect two? Can one certify a minimum size within this family? How should the ordered-pair decomposition be represented in Lean?
+Which four-tuples have negative gap at defect two? Can one certify a minimum size within this family? How can the chain allocations be constructed directly from labelled pairs in Lean?
 
 ## Attribution and reuse
 

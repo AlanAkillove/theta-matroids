@@ -4,14 +4,14 @@
 
 1. Run graph closure tests and regenerate the signed-gap figure. Reject stale outputs.
 2. Check the three-variable coefficient file against independent counts on a grid large enough for interpolation. Keep the degree argument alongside the code.
-3. Test ordered pairs of cyclic sets against weighted union profiles. Retain the failing monomial proxy as a regression case.
+3. Test ordered pairs of cyclic sets against weighted union profiles. Compare all three boundary types independently.
 4. Pin the study revisions in a series record. Separate local test results from hosted checks.
 
 ## Next · proof fidelity
 
 * **I.** Record a clean Lean build and inspect both final declarations with `#print axioms`. Document native certificates. Resolve the Chinese PDF discrepancies before distributing manuscripts.
 * **II.** Audit the low-degree boundary and mixed-term compensation. Track each symbolic identity separately from the argument for all remaining indices.
-* **III.** Specify the bivariate union polynomial for positive class sizes and zero-padded coefficients. Compare its first coefficients with the enumeration here before replacing the Lean proxy. Then audit intersection strata, endpoint allocations and the tail induction.
+* **III.** Construct the three phase sums from the common row subdivision, prove the bounds for ordinary pairs and the exceptional transfer, and close the zero and singleton cases. Discharge both assumptions of Paired.gap_of_layers.
 
 ## Later · classification
 

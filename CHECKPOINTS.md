@@ -25,3 +25,7 @@ The build for Study I does not audit axiom dependencies. Study II verifies the d
 The hub and Study II computations are unchanged from checkpoint 01. At the pinned revision of Study I, each final declaration reports `propext`, `Classical.choice`, `Quot.sound` and 82 entries from `native_decide`. Neither list includes `sorryAx`. The native certificates rely on compiled computation. The workflow checks for placeholders and prints the complete lists for review.
 
 Study III now reconstructs the local value −27 at profile (1,3,3,3) from both class occupancies and labelled sets. The two methods agree on all 35 sorted profiles with entries in 0 through 3. A local negative contribution alone does not determine the sign after summing over all unions.
+
+## Study III · Research draft 1.0
+
+[Revision 24fb314](https://github.com/AlanAkillove/theta-u34/tree/24fb314949e10836278abf0106dc03c99bb11e91) publishes the PDF, TeX and the paired Lean model. [Hosted checks passed](https://github.com/AlanAkillove/theta-u34/actions/runs/51748924569) for the Python checks and Lean build. This supersedes the earlier prototype. The main inequality remains conditional in Lean.
