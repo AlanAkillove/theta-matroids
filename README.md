@@ -51,6 +51,6 @@ Which four-tuples have negative gap at defect two? Can one certify a minimum siz
 
 ## Attribution and reuse
 
-Cite the original examples linked above. For computations, record the repository revision, input tuple and Python version. For the formal classification use the citation metadata of the linked Lean project. This release contains computational examples and study notes. Manuscripts remain under review. Study I has a successful hosted Lean build. A separate axiom audit remains open.
+Cite the original examples linked above. For computations, record the repository revision, input tuple and Python version. For the formal classification use the citation metadata of the linked Lean project. This release contains computational examples and study notes. Manuscripts remain under review. Study I builds on GitHub and prints the dependencies of both final theorems. See [checkpoint 02](CHECKPOINTS.md) for the native computation assumptions.
 
 AI tools assisted proof exploration, algebra checks and exposition in Study I. AI also assisted the preparation of these scripts and documentation.
