@@ -11,7 +11,7 @@
 
 * **I.** Record a clean Lean build and inspect both final declarations with `#print axioms`. Document native certificates. Resolve the Chinese PDF discrepancies before distributing manuscripts.
 * **II.** Audit the low-degree boundary and mixed-term compensation. Track each symbolic identity separately from the argument for all remaining indices.
-* **III.** Construct the three phase sums from the common row subdivision, prove the bounds for ordinary pairs and the exceptional transfer, and close the zero and singleton cases. Discharge both assumptions of Paired.gap_of_layers.
+* **III.** The empty and singleton cases are proved. Construct the three phase sums from the common row subdivision and prove the bounds for ordinary pairs and the exceptional transfer. These steps address the remaining rows hypothesis of Paired.gap_of_layers.
 
 ## Later · classification
 

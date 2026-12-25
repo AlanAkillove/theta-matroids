@@ -29,3 +29,7 @@ Study III now reconstructs the local value −27 at profile (1,3,3,3) from both 
 ## Study III · Research draft 1.0
 
 [Revision 24fb314](https://github.com/AlanAkillove/theta-u34/tree/24fb314949e10836278abf0106dc03c99bb11e91) publishes the PDF, TeX and the paired Lean model. [Hosted checks passed](https://github.com/AlanAkillove/theta-u34/actions/runs/51748924569) for the Python checks and Lean build. This supersedes the earlier prototype. The main inequality remains conditional in Lean.
+
+## Study III · One short class
+
+[Revision 6abb993](https://github.com/AlanAkillove/theta-u34/tree/6abb993f367dccff00a59262820a41883c5c2fc6) proves the small-union case and the global inequality at every positive index except two when at least one class has size at most one. [Hosted checks passed](https://github.com/AlanAkillove/theta-u34/actions/runs/51751773935).
