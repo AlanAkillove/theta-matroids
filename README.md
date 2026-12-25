@@ -43,12 +43,14 @@ assert m.log_concavity_difference(2) == -5518248125
 
 [Definitions, derivation, proof dependencies and limitations](MATHEMATICS.md) explain the direction of the sequence. The tests independently enumerate graph flats for the 15 sorted tuples with lengths up to three and check the proposed restriction on failures for 330 sorted tuples with lengths up to eight. Finite tests cannot establish the general statement.
 
+[Tested revisions and CI results](CHECKPOINTS.md) · [Research and maintenance plan](ROADMAP.md)
+
 ## Research questions
 
 Which four-tuples have negative gap at defect two? Can one certify a minimum size within this family? How should the ordered-pair decomposition be represented in Lean?
 
 ## Attribution and reuse
 
-Cite the original examples linked above. For computations, record the repository revision, input tuple and Python version. For the formal classification use the citation metadata of the linked Lean project. This release contains computational examples and study notes. Manuscripts remain under review. The Lean project was inspected at source level and was not rebuilt for this release.
+Cite the original examples linked above. For computations, record the repository revision, input tuple and Python version. For the formal classification use the citation metadata of the linked Lean project. This release contains computational examples and study notes. Manuscripts remain under review. Study I has a successful hosted Lean build. A separate axiom audit remains open.
 
 AI tools assisted proof exploration, algebra checks and exposition in Study I. AI also assisted the preparation of these scripts and documentation.
