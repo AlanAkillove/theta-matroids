@@ -47,4 +47,22 @@ class Checks(unittest.TestCase):
 
     def test_grid(self):
         for p in combinations_with_replacement(range(1, 9), 4):
-            self.assertFalse(set(ThetaMatroid(*p).failures()) - {2}, p)
+            model = ThetaMatroid(*p)
+            h = model.cyclic_counts()
+            all_gaps = [i for i in range(1, model.rank)
+                        if h[i]**2 < h[i-1]*h[i+1]]
+            self.assertEqual(model.failures(), all_gaps, p)
+
+    def test_small_rank(self):
+        self.assertEqual(ThetaMatroid(1, 1, 1, 1).failures(), [])
+        self.assertEqual(ThetaMatroid(1, 1, 1, 2).failures(), [])
+
+    def test_truncation(self):
+        # Reject a full-sequence request before allocating storage.
+        class Truncated(ThetaMatroid):
+            def cyclic_counts(self, max_defect=None):
+                if max_defect is None or max_defect > 3:
+                    raise AssertionError("Only the first three counts are needed")
+                return super().cyclic_counts(max_defect)
+        n = 10**30
+        self.assertEqual(Truncated(n, n, n, 1).failures(), [2])

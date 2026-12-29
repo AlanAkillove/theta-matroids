@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="276" viewBox="0 0 960 276" role="img" aria-labelledby="title desc">
+  <title id="title">The only negative union</title>
+  <desc id="desc">Three paths have three edges each. X takes the direct edge and one edge in each triple. Y takes the remaining six edges. This gives 27 ordered pairs of nullities one and three, and none of nullities two and two.</desc>
+  <rect width="960" height="276" rx="16" fill="#f5f5ef"/>
+  <g font-family="Arial, sans-serif" fill="#19334a">
+    <g font-size="14" font-weight="bold" letter-spacing="1.6">
+      <text x="32" y="35">ONE FIXED UNION</text>
+      <text x="356" y="35">FOUR EDGE CLASSES</text>
+      <text x="651" y="35">PAIR COUNTS</text>
+    </g>
+    <path d="M322 24V252 M617 24V252" stroke="#ced5d6"/>
+    <g fill="none" stroke-width="5" stroke-linejoin="round">
+      <path d="M45 149L116 78H211L282 149 M45 149L116 113H211L282 149 M45 149L116 214H211L282 149" stroke="#ae4c2c"/>
+      <path d="M116 78L45 149L116 113 M45 149L116 214 M45 149H282" stroke="#08766b"/>
+    </g>
+    <circle cx="45" cy="149" r="8"/><circle cx="282" cy="149" r="8"/>
+    <circle cx="116" cy="78" r="5"/><circle cx="211" cy="78" r="5"/>
+    <circle cx="116" cy="113" r="5"/><circle cx="211" cy="113" r="5"/>
+    <circle cx="116" cy="214" r="5"/><circle cx="211" cy="214" r="5"/>
+    <g stroke="#becad0" stroke-width="2"><path d="M366 71H570 M366 103H570 M366 135H570 M366 167H570"/></g>
+    <circle cx="398" cy="71" r="8" fill="#08766b"/>
+    <circle cx="398" cy="103" r="8" fill="#08766b"/>
+    <circle cx="398" cy="135" r="8" fill="#08766b"/>
+    <circle cx="398" cy="167" r="8" fill="#08766b"/>
+    <g fill="#fff" stroke="#ae4c2c" stroke-width="3">
+      <circle cx="468" cy="71" r="7"/><circle cx="538" cy="71" r="7"/>
+      <circle cx="468" cy="103" r="7"/><circle cx="538" cy="103" r="7"/>
+      <circle cx="468" cy="167" r="7"/><circle cx="538" cy="167" r="7"/>
+    </g>
+    <g font-size="18">
+      <text x="364" y="211" fill="#08766b">X</text><text x="396" y="211">nullity  4 − 3 = 1</text>
+      <text x="364" y="239" fill="#ae4c2c">Y</text><text x="396" y="239">nullity  6 − 3 = 3</text>
+      <text x="651" y="83">Nullities (2, 2)</text><text x="905" y="83" text-anchor="end">0</text>
+      <text x="651" y="122">Nullities (1, 3)</text><text x="905" y="122" text-anchor="end">3 × 3 × 3</text>
+    </g>
+    <path d="M651 147H905" stroke="#bdc9d0"/>
+    <text x="651" y="184" font-size="17">Local difference</text>
+    <text x="651" y="234" font-size="37" font-family="Georgia, serif" fill="#ae4c2c">0 − 27 = −27</text>
+  </g>
+</svg>

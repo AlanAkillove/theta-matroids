@@ -1,35 +1,27 @@
-# Series checkpoints
+# Verified revisions for ordinary log-concavity
 
-## 01 · Exact counts and union profiles
+The three studies share one proof. The workflows for I and II check out
+the same full commit of III. Each link below records a successful hosted run.
 
-Each row links a tested Git revision and its successful GitHub Actions run. The hub revision precedes the documentation commit that records it.
+| Study | Revision | Shared proof | Other checks |
+|---|---|---|---|
+| I | [31b8512](https://github.com/AlanAkillove/theta-nnn-one-lean/tree/31b8512dc51e057ed9480c9e989dca12c9d06b46) | [Core](https://github.com/AlanAkillove/theta-nnn-one-lean/actions/runs/52503972886) | [Original Mathlib project](https://github.com/AlanAkillove/theta-nnn-one-lean/actions/runs/52503972896) |
+| II | [dacd0c7](https://github.com/AlanAkillove/theta-abc-one/tree/dacd0c7e77d53c926a6d86b187fd9a454563b9b2) | [Core](https://github.com/AlanAkillove/theta-abc-one/actions/runs/52504096014) | [Exact checks](https://github.com/AlanAkillove/theta-abc-one/actions/runs/52504096030) |
+| III | [52e97c8](https://github.com/AlanAkillove/theta-u34/tree/52e97c8678b5b0bb29160fee5afb2954d3ae83d2) | [Full build and tests](https://github.com/AlanAkillove/theta-u34/actions/runs/52503818834) | [Proof guide](https://github.com/AlanAkillove/theta-u34/blob/main/PROOF.md) |
 
-| Repository | Revision | Hosted check |
-|---|---|---|
-| theta-matroids | [113e28b](https://github.com/AlanAkillove/theta-matroids/tree/113e28b4e1c8ad8cf136efe5ba61a5a867fa2256) | [Graph closure, exact gaps and SVG regeneration](https://github.com/AlanAkillove/theta-matroids/actions/runs/51700567585) |
-| theta-nnn-one-lean | [26ee63f](https://github.com/AlanAkillove/theta-nnn-one-lean/tree/26ee63f95d395919ea978b61af9c2b3d2ac5a370) | [Lean project build](https://github.com/AlanAkillove/theta-nnn-one-lean/actions/runs/51674873424) |
-| theta-abc-one | [68fb2f3](https://github.com/AlanAkillove/theta-abc-one/tree/68fb2f38463e1fd431cfe0c7cff643e8152e754c) | [Interpolation grid, certificate regeneration and finite blocks](https://github.com/AlanAkillove/theta-abc-one/actions/runs/51700568721) |
-| theta-u34 | [f57d010](https://github.com/AlanAkillove/theta-u34/tree/f57d010e5a66f167b2aaf71a56cf8ed614a11a37) | [Union pairs, proxy regression and bounded extension scan](https://github.com/AlanAkillove/theta-u34/actions/runs/51700568580) |
+To reproduce the common argument, use Python 3.12 and Lean 4.31.0.
 
-To reproduce a row, use a fresh clone, check out its linked commit and run the commands in the workflow at that revision. The three Python workflows use Python 3.12. Study I pins its Lean toolchain separately.
+~~~sh
+git clone https://github.com/AlanAkillove/theta-u34.git
+cd theta-u34
+git checkout 52e97c8678b5b0bb29160fee5afb2954d3ae83d2
+python formalization/check.py --core
+~~~
 
-The build for Study I does not audit axiom dependencies. Study II verifies the degree bounds of the stored polynomial and its 343 evaluations. The interpolation argument is in its README. Study III compares bivariate coefficients for 11 tuples and reproduces the defect in the earlier model. Its Lean prototype remains unpublished. No general four-parameter proof is certified by these checks.
+The core checks 64 modules and 144 axiom reports. The permitted
+dependencies are propext, Classical.choice and Quot.sound.
+The full build checks 110 modules and 236 reports. The original
+Mathlib proof in I uses native certificates. The interpolation grid in II
+and the small graph tests here are separate from the shared argument.
 
-## 02 · Lean dependencies and a local obstruction
-
-| Study | Revision | Hosted check |
-|---|---|---|
-| I | [19a39a1](https://github.com/AlanAkillove/theta-nnn-one-lean/tree/19a39a19bae6cb7046e6e6323b845aa02453ecc7) | [Build and final axiom reports](https://github.com/AlanAkillove/theta-nnn-one-lean/actions/runs/51701265721) |
-| III | [d129440](https://github.com/AlanAkillove/theta-u34/tree/d129440c3fcd78085cdea25562e17568ea3fd7f7) | [Two independent block counts](https://github.com/AlanAkillove/theta-u34/actions/runs/51701743865) |
-
-The hub and Study II computations are unchanged from checkpoint 01. At the pinned revision of Study I, each final declaration reports `propext`, `Classical.choice`, `Quot.sound` and 82 entries from `native_decide`. Neither list includes `sorryAx`. The native certificates rely on compiled computation. The workflow checks for placeholders and prints the complete lists for review.
-
-Study III now reconstructs the local value −27 at profile (1,3,3,3) from both class occupancies and labelled sets. The two methods agree on all 35 sorted profiles with entries in 0 through 3. A local negative contribution alone does not determine the sign after summing over all unions.
-
-## Study III · Research draft 1.0
-
-[Revision 24fb314](https://github.com/AlanAkillove/theta-u34/tree/24fb314949e10836278abf0106dc03c99bb11e91) publishes the PDF, TeX and the paired Lean model. [Hosted checks passed](https://github.com/AlanAkillove/theta-u34/actions/runs/51748924569) for the Python checks and Lean build. This supersedes the earlier prototype. The main inequality remains conditional in Lean.
-
-## Study III · One short class
-
-[Revision 6abb993](https://github.com/AlanAkillove/theta-u34/tree/6abb993f367dccff00a59262820a41883c5c2fc6) proves the small-union case and the global inequality at every positive index except two when at least one class has size at most one. [Hosted checks passed](https://github.com/AlanAkillove/theta-u34/actions/runs/51751773935).
+[Hub test runs](https://github.com/AlanAkillove/theta-matroids/actions/workflows/checks.yml) · [Reproduction guide](ROADMAP.md) · [Historical revisions](HISTORY.md)

@@ -1,22 +1,34 @@
-# Research and maintenance plan
+# Maintaining the four-path proof
 
-## First checkpoint · reproducible evidence
+Keep the reader's route short. The [overview](README.md) explains the
+obstruction, [two pages](https://github.com/AlanAkillove/theta-u34/blob/main/paper/DirectEdge.pdf) cover Studies I and II,
+and [seven pages](https://github.com/AlanAkillove/theta-u34/blob/main/paper/FourPaths.pdf) give the general proof.
+The [Lean guide](https://github.com/AlanAkillove/theta-u34/blob/main/PROOF.md) maps each argument to its source.
 
-1. Run graph closure tests and regenerate the signed-gap figure. Reject stale outputs.
-2. Check the three-variable coefficient file against independent counts on a grid large enough for interpolation. Keep the degree argument alongside the code.
-3. Test ordered pairs of cyclic sets against weighted union profiles. Compare all three boundary types independently.
-4. Pin the study revisions in a series record. Separate local test results from hosted checks.
+## When revising the argument
 
-## Next · proof fidelity
+- Check that the counts refer to Whitney numbers of the second kind, in corank order.
+  State the convention at ranks one and two.
+- Explain a comparison for arbitrary class sizes before introducing
+  calculations. A finite grid may test a program, but cannot support a
+  proof step in this reading path.
+- Keep the distinction between a local difference of −27 and the global gap.
+- Rebuild the PDF from its TeX source. Run the shared core proof, inspect
+  the axiom reports and update both pinned workflows together.
+- Keep the English and Chinese introductions consistent. Place historical
+  computations and extensions behind links.
 
-* **I.** Record a clean Lean build and inspect both final declarations with `#print axioms`. Document native certificates. Resolve the Chinese PDF discrepancies before distributing manuscripts.
-* **II.** Audit the low-degree boundary and mixed-term compensation. Track each symbolic identity separately from the argument for all remaining indices.
-* **III.** The empty and singleton cases are proved. Construct the three phase sums from the common row subdivision and prove the bounds for ordinary pairs and the exceptional transfer. These steps address the remaining rows hypothesis of Paired.gap_of_layers.
+## Reproduce the examples
 
-## Later · classification
+From this repository with Python 3.10 or later, run
 
-Study the sign at defect two for four arbitrary lengths. A minimum-size claim requires a specified family and exhaustive coverage below the proposed bound. Keep manuscript permissions separate from code releases.
+~~~sh
+python theta_matroids.py
+python -m unittest -v
+python figure.py
+git diff --exit-code -- assets/theta.svg
+~~~
 
-## Maintaining a checkpoint
-
-Use one focused commit per change. Run the corresponding repository checks, inspect generated diffs and update the pinned study revisions only after publication. Record failed checks and unresolved assumptions. Version changes to mathematical claims separately from presentation edits. Never treat a successful finite scan as a Lean build.
+The tests compare the calculator with direct flat counts on small graphs
+and a separate full-sequence scan. A large-input test guards the degree-three
+truncation. The [revision record](CHECKPOINTS.md) links the proof builds.

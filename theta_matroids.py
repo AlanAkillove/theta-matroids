@@ -1,4 +1,5 @@
 """Exact flat counts for four paths. Python 3.10+, standard library."""
+import argparse
 from math import comb
 
 
@@ -41,11 +42,27 @@ class ThetaMatroid:
         return h[d] ** 2 - h[d - 1] * h[d + 1]
 
     def failures(self):
-        h = self.cyclic_counts()
-        return [i for i in range(1, self.rank) if h[i] ** 2 < h[i-1] * h[i+1]]
+        """The four-path union theorem leaves only corank two to test.
+
+        Multiplying through degree three suffices even for huge path lengths.
+        In ranks one and two there is no interior corank two.
+        """
+        if self.rank <= 2:
+            return []
+        return [2] if self.log_concavity_difference(2) < 0 else []
 
 
 if __name__ == "__main__":
-    for paths in [(25,25,25,1), (26,26,26,1), (25,26,26,1)]:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paths", type=int, nargs="*", help="four positive lengths")
+    args = parser.parse_args()
+    if args.paths and (len(args.paths) != 4 or min(args.paths) < 1):
+        parser.error("supply exactly four positive integers")
+    for paths in ([tuple(args.paths)] if args.paths else
+                  [(25, 25, 25, 1), (26, 26, 26, 1), (25, 26, 26, 1)]):
         model = ThetaMatroid(*paths)
-        print(paths, model.cyclic_counts(3), model.log_concavity_difference(2), model.failures())
+        print("Paths", paths, "rank", model.rank)
+        if model.rank > 2:
+            print("h1 h2 h3 =", *model.cyclic_counts(3)[1:])
+            print("Gap at corank two =", model.log_concavity_difference(2))
+        print("Failed interior coranks =", model.failures())

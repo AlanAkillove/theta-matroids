@@ -22,14 +22,87 @@ $$
 
 The subtraction excludes four occupied classes from the first case. Truncation after degree three suffices for $\Delta_2$. The implementation uses the factorization from Study III. The independent test constructs the graph and checks every edge subset for closure.
 
-## Three scopes
+## Comparing pairs without changing the union
 
-* **I** uses synchronized coefficient sequences and convolution. The [formal classification](https://github.com/AlanAkillove/theta-nnn-one-lean/tree/c475476fc28828ea94e95ca119b0a0d123e118e8) is `ThetaNNNOne.DualModel.graphicTheta_logConcavity_classification`. The model defines the graphic object via duality and supplies a connectivity bridge. [Ashfaque](https://www.researchgate.net/publication/408468982) also discusses the threshold 26.
-* **II** uses ratio dominance and a central descent within blocks. Its draft gives $144\Delta_2=\Phi(a,b,c)$ when $m_4=1$. Substituting $a=b=c=n$ gives $9n^2(n-1)(-2n^6+54n^5-84n^4+49n^3-14n^2-n+2)$. The sign analysis and the off-two result together recover I.
-* **III** groups ordered pairs of cyclic sets by their labelled union. The [draft](https://github.com/AlanAkillove/theta-u34/blob/main/paper/Central.pdf) gives a symmetric-chain proof that only unions with class sizes $1,3,3,3$ up to order contribute a negative local difference, at corank two. The global sign there requires a separate calculation. In the coefficient model, [Paired.short_class_gap](https://github.com/AlanAkillove/theta-u34/blob/main/formalization/Layers.lean) proves the off-two inequalities whenever at least one class has size at most one. For arbitrary sizes the remaining construction concerns unions with at least two labels in every class.
+For a fixed labelled union with class sizes $t$, let $U_t(y,z)$ give
+each ordered cyclic pair $(X,Y)$ the weight $y^{\nu(X)}z^{\nu(Y)}$,
+where $\nu$ denotes nullity. Put $H(u)=\sum h_du^d$. Grouping by the
+union gives
 
-These implications describe the statements. The three proofs have different routes. The Lean developments for I and III are separate projects. Study II has executable checks and no corresponding full Lean development.
+$$
+H(y)H(z)=\sum_{t\le m}\left(\prod_i\binom{m_i}{t_i}\right)U_t(y,z).
+$$
 
-## Further reading
+In degree $2k$ we want the coefficient at $(k,k)$ minus the one at
+$(k-1,k+1)$. A symmetric chain $C_r=y^r+y^{r-1}z+\cdots+z^r$,
+shifted by a power of $yz$, contributes zero to this difference unless
+$r=0$, when it contributes one. Joining two chains preserves positivity.
 
-[Larson](https://arxiv.org/abs/2607.02208) gives the original 79-edge example. [Divoux et al.](https://arxiv.org/abs/2608.07342) use theta graphs, direct sums and lifts to obtain many peaks. [Dong, Liu and Mao](https://arxiv.org/abs/2610.29893v2) treat a weighted flat inequality with applications including Whitney numbers of the **first** kind.
+$$
+C_r C_s=\sum_{j=0}^{\min(r,s)}(yz)^j C_{r+s-2j}.
+$$
+
+This identity is the reason to use chains. The cyclicity condition
+can remove endpoints, so the identity alone does not finish the proof.
+[Pages 3–6](https://github.com/AlanAkillove/theta-u34/blob/main/paper/FourPaths.pdf#page=3) show how neighboring
+chains supply the missing central terms, including when all four
+classes have at least two labels.
+
+The only negative local difference occurs at $k=2$ for a permutation
+of $(1,3,3,3)$. Total nullity four and ranks at most three leave room
+for at most ten labels with multiplicity. A union of ten forces disjoint
+sets of rank three. The set containing the singleton must occupy all
+four classes. Its partner needs at least two labels in each triple.
+Hence $3^3$ choices give $(1,3)$, and none give $(2,2)$.
+
+For one direct edge this yields the [identity](https://github.com/AlanAkillove/theta-u34/blob/main/formalization/Obstruction.lean)
+
+$$
+\Delta_2(a,b,c,1)=B(a,b,c)-27\binom a3\binom b3\binom c3,\qquad B(a,b,c)\ge0,
+$$
+
+where $B$ sums the contributions of all other unions. In particular,
+if any of the three lengths is at most two, every inequality holds.
+
+## Why 26?
+
+For $(n,n,n,1)$ the three coefficients give
+
+$$
+16\Delta_2=n^2(n-1)\left(2n^4Q(n)+49n^3-14n^2-n+2\right).
+$$
+
+Both intervals follow from the same quadratic.
+
+$$
+Q(n)=8+(n-2)(25-n)=-16-(n-26)(n-1).
+$$
+
+For $2\le n\le25$ the first expression is at least eight and the
+remaining cubic is positive. From 26 onward the second expression is
+at most $-16$, so $2nQ(n)+49<0$ and $-14n^2-n+2<0$. At one the rank is
+one. This gives the [threshold](https://github.com/AlanAkillove/theta-u34/blob/main/paper/DirectEdge.pdf#page=2) for all positive integers.
+
+## Examples and attribution
+
+![Small four-path graph beside the signed gaps for three larger graphs](assets/theta.svg)
+
+| Path lengths | Edges | Gap at corank two | Failed interior coranks |
+|---|---:|---:|---|
+| (25, 25, 25, 1) | 76 | 6,568,923,750 | none |
+| (26, 26, 26, 1) | 79 | −14,546,142,650 | 2 |
+| (25, 26, 26, 1) | 78 | −5,518,248,125 | 2 |
+
+See [Larson](https://arxiv.org/abs/2607.02208) for the 79-edge example
+and [Divoux, Larson, Lowen and Wang, Example 2.2](https://arxiv.org/pdf/2608.07342#page=5)
+for the 78-edge example. [Ashfaque](https://www.researchgate.net/publication/408468982)
+also discusses the threshold 26. These examples make no minimality claim.
+
+~~~python
+from theta_matroids import ThetaMatroid
+
+m = ThetaMatroid(25, 26, 26, 1)
+assert m.cyclic_counts(max_defect=3) == [1, 17850, 933425, 49120475]
+assert m.whitney_numbers()[72:75] == [49120475, 933425, 17850]
+assert m.log_concavity_difference(2) == -5518248125
+~~~
